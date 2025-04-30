@@ -1,0 +1,6 @@
+set tabsize 4
+
+bind ^C copy main
+bind ^V paste main
+bind M-9 pageup main
+bind M-0 pagedown main
