@@ -1,0 +1,28 @@
+[window]
+opacity = 0.85
+title = "hihi"
+padding = {x=0, y=1}
+
+[font]
+#normal = {family = "monospace ", style = "Regular"}
+#builtin_box_drawing = true
+# 
+
+[colors.primary]
+foreground = "#dda0d0"
+background = "#141414"
+
+[colors.normal]
+green = "#75ee75"
+blue = "#6a9ff5"
+red = "#f07070"
+
+[selection]
+semantic_escape_chars = ",│`|:\"' ()[]{}<>\t"
+save_to_clipboard = true
+
+[keyboard]
+bindings=[
+{key="n",mods="Control",command={program = "bash", args = ["-c", "/home/marek/.scripts/launch_alacritty_from.sh"]}},
+{key = "Back", mods = "Control", chars = "\u001b\u007f"},
+]
