@@ -1,0 +1,33 @@
+font=Iosevka Nerd Font 11
+sort=-time
+layer=overlay
+anchor=top-right
+background-color=#282828
+width=300
+height=110
+margin=5
+padding=0,5,10
+border-size=2
+border-color=#458588
+border-radius=0
+icons=0
+max-icon-size=64
+default-timeout=5000
+ignore-timeout=1
+
+[app-name="b"]
+background-color=#00ff00
+on-button-left=exec hyprctl dispatch workspace 5
+
+#[app-name="webcord"]
+#background-color=#000000
+#on-button-left=exec hyprctl dispatch workspace 5
+
+[urgency=high]
+border-color=#ff9a9e
+background-color=#ff0000
+default-timeout=0
+
+[summary~="log-.*"]
+border-color=#ffe6a7
+
