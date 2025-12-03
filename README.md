@@ -15,3 +15,5 @@
 - firefox
 - nautilus
 - Vencord
+
+`sudo dnf install firefox alacritty nautilus`
