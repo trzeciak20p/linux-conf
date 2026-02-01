@@ -4,7 +4,7 @@ layer=overlay
 anchor=top-right
 background-color=#282828
 width=300
-height=110
+height=160
 margin=5
 padding=0,5,10
 border-size=2
@@ -15,10 +15,15 @@ max-icon-size=64
 default-timeout=5000
 ignore-timeout=1
 
+#[app-name="webcord"]
+#background-color=#000000
+#on-button-left=exec hyprctl dispatch workspace 5
+
 [urgency=high]
 border-color=#ff9a9e
+background-color=#ff0000
 default-timeout=0
-
 
 [summary~="log-.*"]
 border-color=#ffe6a7
+
