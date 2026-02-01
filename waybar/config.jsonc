@@ -9,7 +9,7 @@
         "hyprland/workspaces",
     ],
     "modules-center": [
-	"clock",
+		"clock",
     ],
     "modules-right": [
         "pulseaudio",
@@ -21,15 +21,14 @@
 
 // Modules configuration
     "hyprland/workspaces": {
-	"cursor": 60,
+		"cursor": 60,
     },
 
-    "tray": {
-        "icon-size": 16,
-        "spacing": 8,
+	"tray": {
+		"icon-size": 16,
+		"spacing": 8,
 	"icons": {
-		"nm-applet": "~/icon2.jpe",
-		"Discord": "$HOME/icon2.jpe",
+		//"nm-applet": "~/icon2.jpe",
 	},
 	// "cursor": 60,
     },
@@ -43,12 +42,12 @@
     "cpu": {
         "format": "{usage}% ",
         "tooltip": false,
-	"on-click": "alacritty -e nvtop"    
+		"on-click": "alacritty -e nvtop"    
     },
 
     "memory": {
         "format": "{}% ",
-	"on-click": "alacritty -e htop"    
+		"on-click": "alacritty -e htop"    
     },
 
     "backlight": {
@@ -77,12 +76,12 @@
         // "interface": "wlp2*", // (Optional) To force the use of this interface
         "format-wifi": "{signalStrength}% {icon} ",
         "format-ethernet": "{cidr} <b></b>",
-        "tooltip-format": "{essid}\r\n{bandwidthTotalBytes}",	// hover
+        "tooltip-format": "{ifname}\r\n{bandwidthTotalBytes}",	// hover
         "format-linked": "{ifname} (No IP) ",
         "format-disconnected": "Disconnected ⚠",
-//        "format-alt": "{ifname}: {cidr}",  // on-klick
+//        "format-alt": "{ifname}: {cidr}",  // on-click
 	"format-icons": [""],
-	"on-click": "alacritty"
+	"on-click": "nm-connection-editor"
     },
 
     "pulseaudio": {
