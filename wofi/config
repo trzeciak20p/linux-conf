@@ -1,0 +1,7 @@
+mode=drun
+allow_images=true
+matching=contains
+insensitive=true
+
+key_expand=Tab
+
