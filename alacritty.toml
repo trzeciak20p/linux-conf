@@ -1,9 +1,10 @@
 [window]
 opacity = 0.85
 title = "hihi"
-padding = {x=0, y=1}
+padding = {x=3, y=1}
 
 [font]
+size = 13
 #normal = {family = "monospace ", style = "Regular"}
 #builtin_box_drawing = true
 # 
@@ -23,6 +24,11 @@ save_to_clipboard = true
 
 [keyboard]
 bindings=[
-{key="n",mods="Control",command={program = "bash", args = ["-c", "/home/marek/.scripts/launch_alacritty_from.sh"]}},
-{key = "Back", mods = "Control", chars = "\u001b\u007f"},
+	{key="n",mods="Control",command={program = "bash", args = ["-c", "/home/marek/.scripts/launch_alacritty_from.sh"]}},
+	{key = "Back", mods = "Control", chars = "\u001b\u007f"},
+
+	{key = "ArrowUp", mods = "Control", mode = "Vi|~Search", action = "ParagraphUp"},
+	{key = "ArrowDown", mods = "Control", mode = "Vi|~Search", action = "ParagraphDown"},
+	{key = "ArrowUp", mods = "Shift", mode = "Vi|~Search", action = "ScrollPageUp"},
+	{key = "ArrowDown", mods = "Shift", mode = "Vi|~Search", action = "ScrollPageDown"},
 ]
