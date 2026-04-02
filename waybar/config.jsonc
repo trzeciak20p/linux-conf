@@ -7,6 +7,7 @@
 // Choose the order of the modules
     "modules-left": [
         "hyprland/workspaces",
+		"group/player",
     ],
     "modules-center": [
 		"clock",
@@ -19,7 +20,67 @@
         "tray",
     ],
 
+// Groups
+	"group/player": {
+		"orientation": "horizontal",
+		"modules": [
+			"custom/player#prev",
+			"custom/player#play",
+			"custom/player#next",
+		],	
+	},
+
 // Modules configuration
+	"custom/player#play":{
+		"exec": "~/.config/waybar/player.sh",
+		//"exec-if": "~/.config/waybar/player.sh",
+		"format": " {icon} ",
+		"tootip-format": "{tooltip}",
+		"tooltip": "true",
+		"format-icons": ["",""],
+		"on-click": "playerctl play-pause",
+		"return-type": "json",
+		"interval": "once",
+		//"menu": "on-click",
+		//"menu-file": "~/.config/waybar/player_menu.xml",
+		//"menu-actions": {
+		//	"previous": "playerctl previous",
+		//	"play-pause": "playerctl play-pause",
+		//	"next": "playerctl previous",
+		//},
+	},
+
+	"custom/player#prev": {
+//		"exec": "~/.config/waybar/player.sh",
+		"format": "  ",
+		"tooltip": false,
+//		"tootip-format": "{tooltip}",
+		"on-click": "playerctl previous",
+//		"return-type": "json",
+	},
+
+	"custom/player#next": {
+//		"exec": "~/.config/waybar/player.sh",
+		"format": "  ",
+		"tooltip": false,
+//		"tootip-format": "{tooltip}",
+		"on-click": "playerctl next",
+//		"return-type": "json",
+	},
+
+	"custom/power": {
+		"format" : "⏻ ",
+		"tooltip": false,
+		"menu": "on-click",
+		"menu-file": "~/.config/waybar/power_menu.xml",
+		"menu-actions": {
+			"shutdown": "shutdown",
+			"reboot": "reboot",
+			"suspend": "systemctl suspend",
+			"hibernate": "systemctl hibernate",
+		},
+	},
+
     "hyprland/workspaces": {
 		"cursor": 60,
     },
@@ -27,81 +88,104 @@
 	"tray": {
 		"icon-size": 16,
 		"spacing": 8,
-	"icons": {
-		//"nm-applet": "~/icon2.jpe",
-	},
-	// "cursor": 60,
+		"icons": {
+			//"app1": "~/icon.jpg",
+		},
+		//"cursor": 60,
     },
 
-    "clock": {
-        // "timezone": "America/New_York",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "format-alt": "{:%Y-%m-%d}"
+	"clock": {
+		// "timezone": "Poland/Warsaw",
+		"format": "{:%H:%M}",
+		"format-alt": "{:%Y-%m-%d}",
+		"tooltip-format": "<big><b><span color='#ffead3'>{:%d %B %Y}</span></b></big>\n<tt>{calendar}</tt>",
+		"calendar": {
+			"mode": "year",
+			"mode-mon-col": 3,
+			//"weeks-pos": "right",
+			"on-scroll": 1,
+			"format": {
+				"months":	"<span color='#6a9ff5'><b>{}</b></span>",
+				"days":		"<span color='#ecc6d9'><b>{}</b></span>",
+				"weeks":	"<span color='#99ffdd'><b>{}</b></span>",
+				"weekdays":	"<span color='#ffcc66'><b>{}</b></span>",
+				"today":	"<span color='#ff6699'><b><u>{}</u></b></span>",
+			},
+		},
+        "actions":  {
+			"on-click-right": "mode",
+			"on-scroll-up": "tz_up",
+			"on-scroll-down": "tz_down",
+			"on-scroll-up": "shift_up",
+			"on-scroll-down": "shift_down",
+		},
     },
 
-    "cpu": {
-        "format": "{usage}% ",
-        "tooltip": false,
+	"cpu": {
+		"format": "{usage}% ",
+		//"tooltip-format": "{icon}", //doesn't work with cpu
+		"tooltip": false,
 		"on-click": "alacritty -e nvtop"    
-    },
+	},
 
-    "memory": {
-        "format": "{}% ",
+	"memory": {
+		"format": "{}% ",
 		"on-click": "alacritty -e htop"    
-    },
+	},
 
-    "backlight": {
-        // "device": "acpi_video1",
-        "format": "{percent}% {icon}",
-        "format-icons": ["", "", "", "", "", "", "", "", ""]
-    },
+	"backlight": {
+		// "device": "acpi_video1",
+		"format": "{percent}% {icon}",
+		"format-icons": ["", "", "", "", "", "", "", "", ""]
+	},
 
-    "battery": {
-        "states": {
-            // "good": 95,
-            "warning": 30,
-            "critical": 15
-        },
-        "format": "{capacity}% {icon}",
-        "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% ",
-        "format-plugged": "{capacity}% ",
-        "format-alt": "{time} {icon}",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
-        "format-icons": ["", "", "", "", ""]
-    },
+	"battery": {
+		"states": {
+			// "good": 95,
+			"warning": 30,
+			"critical": 15
+		},
+		"format": "{capacity}% {icon}",
+		"format-full": "{capacity}% {icon}",
+		"format-charging": "{capacity}% ",
+		"format-plugged": "{capacity}% ",
+		"format-alt": "{time} {icon}",
+		// "format-good": "", // An empty format will hide the module
+		// "format-full": "",
+		"format-icons": ["", "", "", "", ""]
+	},
 
-    "network": {
-        // "interface": "wlp2*", // (Optional) To force the use of this interface
-        "format-wifi": "{signalStrength}% {icon} ",
-        "format-ethernet": "{cidr} <b></b>",
-        "tooltip-format": "{ifname}\r\n{bandwidthTotalBytes}",	// hover
-        "format-linked": "{ifname} (No IP) ",
-        "format-disconnected": "Disconnected ⚠",
-//        "format-alt": "{ifname}: {cidr}",  // on-click
-	"format-icons": [""],
-	"on-click": "nm-connection-editor"
-    },
+	"network": {
+		// "interface": "wlp2*", // (Optional) To force the use of this interface
+		"format-wifi": "{signalStrength}% {icon} ",
+		"format-ethernet": "{cidr} <b></b>",
+		"tooltip-format": "{ifname}\r\n{bandwidthTotalBytes}",	// hover
+		"format-linked": "{ifname} (No IP) ",
+		"format-disconnected": "Disconnected ⚠",
+		//"format-alt": "{ifname}: {cidr}",  // on-click
+		"format-icons": [""],
+		"on-click": "nm-connection-editor"
+	},
 
-    "pulseaudio": {
-        // "scroll-step": 1, // %, can be a float
-        "format": "{volume}% {icon} ",
-        "format-bluetooth": "{volume}% {icon} {format_source}",
-        "format-bluetooth-muted": " {icon} {format_source}",
-        "format-muted": " {format_source}",
-        "format-source": "{volume}% ",
-        "format-source-muted": "",
-        "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": ["", "", ""]
-        },
-        "on-click": "pavucontrol"
-    },
+	"pulseaudio": {
+		// "scroll-step": 1, // %, can be a float
+		"format": "{volume}% {icon} ",
+		"format-bluetooth": "{volume}% {icon} {format_source}",
+		"format-bluetooth-muted": "{icon} {format_source}",
+		"format-muted": "  0%  ",
+		"format-source": "{volume}%  ",
+		"format-source-muted": "  ",
+		"format-icons": {
+			"headphone": "",
+			"hands-free": "",
+			"headset": "",
+			"phone": "",
+			"portable": "",
+			"car": "",
+			"default": ["", ""]
+		},
+		"on-click": "pavucontrol",
+		"on-click-middle": "playerctl play-pause",
+		"on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+	},
 }
-

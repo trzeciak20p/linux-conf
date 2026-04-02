@@ -24,11 +24,13 @@
 /* Define for each module */
 @define-color bg @black;
 @define-color fg @white;
+@define-color hover @green;
 @define-color workspaces-focused @yellow;
 @define-color mode @cyan;
 @define-color mode-fg @bg;
 @define-color workspaces-focused-fg @bg;
 @define-color pulseaudio @blue;
+@define-color pulseaudio-muted @red;
 @define-color network @bright-green;
 @define-color cpu @cyan;
 @define-color memory @bright-magenta;
@@ -36,7 +38,10 @@
 @define-color battery @red;
 @define-color clock @bright-blue;
 @define-color tray @empty;
-
+@define-color tray-attention @yellow;
+@define-color custom-player @blue;
+@define-color custom-player-playing @green;
+@define-color custom-player-paused @red;
 
 
 * {
@@ -79,11 +84,12 @@ button:hover {
     color: @fg;
     border-radius: 4px;
 	transition-duration: .2s;
+	font-weight: normal;
 }
 
 #workspaces button:hover {
 /*    background: alpha(@bg, 0.5);*/
-	background: @green;
+	background-color: @hover;
 	color: @bg;
 }
 
@@ -206,7 +212,7 @@ button:hover {
 }
 
 #pulseaudio.muted {
-	background-color: @cyan;
+	background-color: @pulseaudio-muted;
 	color: @bg;
 }
 
@@ -222,5 +228,26 @@ button:hover {
 
 #tray > .needs-attention {
    	-gtk-icon-effect: highlight;
-	background-color: @red;
+	background-color: @tra-attention;
 }
+
+
+#custom-player:hover{
+	color: @hover;
+}
+#custom-player.play.playing:hover{
+	color: @custom-player-paused;
+}
+#custom-player.play:hover{
+	color: @custom-player;
+}
+
+/*
+#custom-player.playing{
+	color: @custom-player-playing;
+}
+
+#custom-player.paused{
+	color: @custom-player-paused;
+}
+*/
