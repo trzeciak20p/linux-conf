@@ -1,0 +1,62 @@
+(defwindow player
+    :monitor 0
+    :geometry (geometry
+		:x "80%"
+		:y 10
+		:width "300px"
+		:height "48px"
+    )
+    :stacking "fg"
+    :exclusive false
+    :focusable "none"
+    :namespace "eww"
+    (player)
+)
+
+
+(defwidget player []
+	(box
+		:class "player"
+		:orientation "v"
+		(centerbox
+			(player_button 
+				:text "a"
+				:onclick "playerctl previous"
+			)
+			(player_button 
+				:text {status == "Playing" ? "play" : "paused"}
+				:onclick "playerctl play-pause"
+			)
+			(player_button 
+				:text "a"
+				:onclick "playerctl next"
+			)
+		)
+		"${artist}"
+		"${title}"
+	)
+)
+
+(defwidget player_button [text onclick]
+	(eventbox
+		:active true
+		:cursor "pointer"
+		:onclick "${onclick}"
+		(button "${text}")
+	)
+)
+
+(deflisten artist
+	:initial ""
+	"playerctl --follow metadata artist"
+)
+
+(deflisten title
+	:initial ""
+	"playerctl --follow metadata title"
+)
+
+(deflisten status
+	:initial ""
+	"playerctl --follow status"
+)

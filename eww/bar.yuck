@@ -1,0 +1,99 @@
+(defwindow bar
+	:monitor 0
+	:windowtype "dock"
+	:geometry ( geometry
+		:x "0%"
+		:y "0%"
+		:width "100%"
+		:height "48px"
+		:anchor "top center"
+	)
+    :stacking "fg"
+    :exclusive true
+    :focusable "none"
+	:namespace "eww"
+	(bar_w)
+)
+
+(defwidget bar_w []
+	(centerbox 
+		:class "bar"
+		(workspaces)
+		(clock)		
+		(info)
+	)
+)
+
+(defwidget workspaces []
+	(box 
+		:class "workspaces"
+		:orientation "h"
+		:space-evenly true
+		:spacing 0
+		:halign "start"
+		(workspace_button :id 1)
+		(workspace_button :id 2)
+		(workspace_button :id 3)
+		(workspace_button :id 4)
+		(workspace_button :id 5)
+	)
+)
+
+(defwidget workspace_button [id]
+	(eventbox
+		:active true
+		:cursor "pointer"
+		:onclick "hyprctl dispatch workspace ${id}"
+		:visible {true ? true : false}
+		(button "${id}")
+	)
+)
+
+(defwidget clock []
+	(box
+		:class "clock"
+		(tooltip
+			(calendar)
+			"${time}"
+		)
+	)
+)
+
+(defpoll time
+	:interval "1s"
+	"date '+%H:%M'"
+)
+
+(defwidget info []
+	(box
+		:class "info"
+		:orientation "h"
+		:spacing 4
+		:halign "end"
+		(volume)
+		(systray
+			:class "systray"
+			:halign "end"
+			:orientation "h"
+			:space-evenly "true"
+			:icon-size 16
+		)
+
+	)
+)
+
+(defwidget volume []
+	(eventbox	
+		(box
+			:class "volume"
+			:onclick "pavucontrol"
+			"${volume}%"
+		)
+	)
+)
+
+(deflisten volume
+	:initial "0"
+	""
+
+)

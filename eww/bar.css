@@ -1,0 +1,59 @@
+
+.bar{
+	padding: 4px;
+	background-color: #171E23;
+	font-family: "Iosevka Nerd Font Mono";
+	font-size: 18px;
+	color: @fg;
+}
+
+.bar button{
+	border: none;
+}
+
+.clock,
+.systray{
+	padding: 0 10px;
+}
+
+.workspaces{
+	margin: 0px;
+	padding: 0 0px;
+}
+
+.workspaces button{
+	padding: 0 0px;
+	border: none;
+    background-color: transparent;
+    color: @fg;
+    border-radius: 4px;
+    transition-duration: .2s;
+    font-weight: normal;
+}
+
+.workspaces button:hover{
+    background-color: @hover;
+    color: @bg;
+}
+
+.workspaces button.active {
+    background-color: @workspaces-focused;
+    color: @workspaces-focused-fg;
+}
+
+.workspaces button.urgent {
+    background-color: @bright-red;
+}
+
+.clock{
+    color: @clock;
+    font-size: 26px;
+}
+
+.systray{
+	background: @tray;
+}
+
+.volume{
+	background: @volume;
+}

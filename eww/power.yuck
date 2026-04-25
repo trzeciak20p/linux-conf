@@ -1,0 +1,65 @@
+(defwindow power
+    :monitor 0
+    :geometry (geometry
+		:anchor "center"
+	)
+    :stacking "fg"
+    :exclusive false
+    :focusable "none"
+    :namespace "eww"
+	(power)
+)
+
+(defwidget power []
+	(eventbox
+		:onrightclick "eww close power"
+			(box
+			:class "power"
+			:orientation "h"
+			:space-evenly false
+
+			(power_button
+				:class "off"
+				:icon ""
+				:label "off"
+				:command "hyprshutdown -p 'shutdown now'"
+			)
+
+			(power_button
+				:class "reboot"
+				:icon ""
+				:label "reboot"
+				:command "hyprshutdown -p 'reboot'"
+			)
+
+			(power_button
+				:class "logout"
+				:icon ""
+				:label "log out"
+				:command "hyprshutdown"
+			)
+		)
+	)
+)
+
+(defwidget power_button [label icon class command]
+	(box 
+		:orientation "v"
+		:space-evenly false
+		(eventbox
+			:active true
+			:cursor "pointer"
+			:onclick "${command}"
+			:halign "center"
+			(button
+				:class "${class}"
+				:width 40
+				:height 40
+				"${icon}"
+			)
+	    )
+		(box
+			"${label}"
+		)
+	)
+)

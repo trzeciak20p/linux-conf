@@ -1,0 +1,43 @@
+@define-color power-off @red;
+@define-color reboot @magenta;
+@define-color log-out @yellow;
+
+
+.power {
+	font-family: "Iosevka Nerd Font Mono";
+	font-size: 18px;
+	border-radius: 10px;
+	background-color: @bg;
+	color: @fg;
+}
+
+.power > box{
+	margin: 20 22 20;
+}
+
+.power button{
+	padding: 0 0px;
+	border-radius: 5px;
+}
+.power .off{
+    background-color: @power-off;
+}
+
+.power .reboot{
+	background-color: @reboot;
+}
+
+.power .logout{
+	background-color: @log-out;
+}
+
+.power button:hover{
+	background-color: @hover;
+	color: @bright-black;
+}
+
+.power button > label{
+	margin-right: 5px;
+	font-size: 24px;
+	color: @bg;
+}

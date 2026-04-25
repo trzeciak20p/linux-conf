@@ -1,0 +1,46 @@
+/* Everforest Dark Color Pallete */
+@define-color black #272E33;
+@define-color red #E67E80;
+@define-color green #A7C080;
+@define-color yellow #DBBC7F;
+@define-color blue #7FBBB3;
+@define-color magenta #D699B6;
+@define-color cyan #83C092;
+@define-color white #D3C6AA;
+@define-color bright-black #414B50;
+@define-color bright-red #E67E80;
+@define-color bright-green #A7C080;
+@define-color bright-yellow #DBBC7F;
+@define-color bright-blue #7FBBB3;
+@define-color bright-magenta #D699B6;
+@define-color bright-cyan #83C092;
+@define-color bright-white #D3C6AA;
+
+/* Misc Colors */
+@define-color empty rgba(0,0,0,0);
+
+/* Define for each module */
+@define-color bg @black;
+@define-color fg @white;
+@define-color hover @green;
+@define-color workspaces-focused @yellow;
+@define-color mode @cyan;
+@define-color mode-fg @bg;
+@define-color workspaces-focused-fg @bg;
+@define-color pulseaudio @blue;
+@define-color pulseaudio-muted @red;
+@define-color network @bright-green;
+@define-color cpu @cyan;
+@define-color memory @bright-magenta;
+@define-color backlight @yellow;
+@define-color battery @red;
+@define-color clock @bright-blue;
+@define-color tray @empty;
+@define-color tray-attention @yellow;
+@define-color custom-player @blue;
+@define-color custom-player-playing @green;
+@define-color custom-player-paused @red;
+
+/* Imports */
+@import url("./power.css");
+@import url("./bar.css");
